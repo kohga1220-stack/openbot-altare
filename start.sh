@@ -24,7 +24,7 @@ stop_all() {
   s6-setuidgid postgres /usr/lib/postgresql/16/bin/pg_ctl -D /var/lib/postgresql/data -m fast -w stop 2>/dev/null || kill -TERM "$PG_PID" 2>/dev/null || true
 }
 trap 'stop_all; exit 0' TERM INT
-while kill -0 "$PG_PID" 2>/dev/null && kill -0 "$COMPUTER_PID" 2>/dev/null && kill -0 "$ENGINE_PID" 2>/dev/null && kill -0 "$API_PID" 2>/dev/null; do
+while kill -0 "$PG_PID" 2>/dev/null && kill -0 "$ENGINE_PID" 2>/dev/null && kill -0 "$API_PID" 2>/dev/null; do
   sleep 2
 done
 echo "openbot-altare: a process exited; stopping all" >&2; sleep 5
