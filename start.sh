@@ -13,7 +13,7 @@ for i in $(seq 1 120); do
   sleep 0.5
 done
 /usr/lib/postgresql/16/bin/pg_isready -q -h 127.0.0.1 -p 5432 || exit 1
-echo "starting computer"; ( sleep 15; sh /etc/s6-overlay/s6-rc.d/computer/run; echo "computer exited code=$?" >&2 ) &
+echo "starting computer"; ( sleep 60; sh /etc/s6-overlay/s6-rc.d/computer/run; echo "computer exited code=$?" >&2 ) &
 COMPUTER_PID=$!
 echo "starting engine"; ( sleep 5; sh /etc/s6-overlay/s6-rc.d/engine/run; echo "engine exited code=$?" >&2 ) &
 ENGINE_PID=$!
