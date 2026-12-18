@@ -6,6 +6,6 @@ ENV PATH="/command:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin"
 COPY --from=shim /prctl-shim.so /usr/local/lib/prctl-shim.so
 ENV LD_PRELOAD="/usr/local/lib/prctl-shim.so"
 COPY start.sh /usr/local/bin/openbot-altare-start
-RUN chmod +x /usr/local/bin/openbot-altare-start && sed -i "s/kill -KILL -1/true/; s/s6-setuidgid pwuser //" /etc/s6-overlay/s6-rc.d/computer/run
+RUN chmod +x /usr/local/bin/openbot-altare-start && sed -i "s/kill -KILL -1/true/; s/s6-setuidgid pwuser /env LD_PRELOAD=\/usr\/local\/lib\/prctl-shim.so /" /etc/s6-overlay/s6-rc.d/computer/run
 ENTRYPOINT []
 CMD ["/usr/local/bin/openbot-altare-start"]
