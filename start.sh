@@ -13,11 +13,11 @@ for i in $(seq 1 120); do
   sleep 0.5
 done
 /usr/lib/postgresql/16/bin/pg_isready -q -h 127.0.0.1 -p 5432 || exit 1
-sh /etc/s6-overlay/s6-rc.d/computer/run &
+( sh /etc/s6-overlay/s6-rc.d/computer/run; echo "computer exited code=$?" >&2 ) &
 COMPUTER_PID=$!
-sh /etc/s6-overlay/s6-rc.d/engine/run &
+( sh /etc/s6-overlay/s6-rc.d/engine/run; echo "engine exited code=$?" >&2 ) &
 ENGINE_PID=$!
-sh /etc/s6-overlay/s6-rc.d/api/run &
+( sh /etc/s6-overlay/s6-rc.d/api/run; echo "api exited code=$?" >&2 ) &
 API_PID=$!
 stop_all() {
   kill -TERM "$API_PID" "$ENGINE_PID" "$COMPUTER_PID" 2>/dev/null || true
